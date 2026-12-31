@@ -627,10 +627,8 @@ const ART = {"standing":{"w":700,"h":1351,"d":["M23.8,1343.9C9.4,1341.4 7.3,1340
     setTimeout(function(){ playArt(artStanding,9500); }, reduce?0:2900);
   }
   /* ---------- music: starts when the seal is pressed; button toggles it ---------- */
-  var bgm=document.getElementById('bgm'), mbtn=document.getElementById('mute'), VOL=.4, wantMusic=false;
-  function bgmGain(){ var d=bgm.duration||0, t=bgm.currentTime||0, g=1; if(d){ g=Math.min(1,t/2.5,Math.max(0,(d-t)/2.5)); } bgm.volume=Math.max(0,Math.min(1,VOL*g)); }
-  bgm.addEventListener('timeupdate',bgmGain);
-  function musicOn(){ wantMusic=true; bgm.volume=0; var p=bgm.play(); mbtn.classList.remove('muted'); if(p&&p.catch) p.catch(function(){ wantMusic=false; mbtn.classList.add('muted'); }); }
+  var bgm=document.getElementById('bgm'), mbtn=document.getElementById('mute'), wantMusic=false;
+  function musicOn(){ wantMusic=true; var p=bgm.play(); mbtn.classList.remove('muted'); if(p&&p.catch) p.catch(function(){ wantMusic=false; mbtn.classList.add('muted'); }); }
   function musicOff(){ wantMusic=false; bgm.pause(); mbtn.classList.add('muted'); }
   mbtn.addEventListener('click',function(){ if(bgm.paused) musicOn(); else musicOff(); });
   document.addEventListener('visibilitychange',function(){ if(document.hidden){ if(!bgm.paused) bgm.pause(); } else if(wantMusic){ var p=bgm.play(); if(p&&p.catch) p.catch(function(){}); } });
