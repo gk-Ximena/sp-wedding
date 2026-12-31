@@ -9,8 +9,8 @@
 <meta name="theme-color" content="#fbf6f0">
 <style>
 html{max-width:100%}
-body{overflow-x:clip;max-width:100%;position:relative}
-section,footer,.bleed,.stage,.film{overflow-x:clip}
+body{max-width:100%}
+#hero,#welcome,#venue,#rsvp,footer,.bleed{overflow-x:clip}
 
 @font-face{font-family:"Great Vibes";src:url(assets/fonts/great-vibes-latin-400-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Cormorant Garamond";font-weight:400;src:url(assets/fonts/cormorant-garamond-latin-400-normal.woff2) format("woff2");font-display:swap}
@@ -673,8 +673,13 @@ const ART = {"standing":{"w":700,"h":1351,"d":["M23.8,1343.9C9.4,1341.4 7.3,1340
   var polas=[].slice.call(document.querySelectorAll('.pola')), ph=document.getElementById('pholder');
   var ticking=false;
   function onScroll(){ if(!ticking){ ticking=true; requestAnimationFrame(update); } }
+  /* stable viewport height: ignores the mobile address bar growing/shrinking while scrolling (that caused the shaking) */
+  var svhEl=document.createElement('div'); svhEl.style.cssText='position:fixed;left:0;top:0;width:0;height:100svh;visibility:hidden;pointer-events:none'; document.body.appendChild(svhEl);
+  var VH=svhEl.offsetHeight||window.innerHeight, lastTop=null;
+  window.addEventListener('resize',function(){ var w=window.innerWidth; if(w!==update.w){ update.w=w; VH=svhEl.offsetHeight||window.innerHeight; lastTop=null; } });
+  update.w=window.innerWidth;
   function update(){
-    ticking=false; var vh=window.innerHeight;
+    ticking=false; var vh=VH;
     /* gentle parallax on flowers */
     decos.forEach(function(el){
       var r=el.parentElement.getBoundingClientRect(); if(r.bottom<-200||r.top>vh+200) return;
@@ -683,7 +688,7 @@ const ART = {"standing":{"w":700,"h":1351,"d":["M23.8,1343.9C9.4,1341.4 7.3,1340
     /* schedule: pinned, the line draws and each stop lights up one at a time */
     if(tl){
       var tp=document.getElementById('tlpin').getBoundingClientRect(), st=document.getElementById('tlstick');
-      st.style.top=Math.min(0,vh-st.offsetHeight)+'px';
+      var nt=Math.min(0,vh-st.offsetHeight); if(nt!==lastTop){ st.style.top=nt+'px'; lastTop=nt; }
       var rng=Math.max(1,tp.height-st.offsetHeight), pp=clamp(-tp.top/rng,0,1);
       var r=tl.getBoundingClientRect();
       var first=tls[0].getBoundingClientRect(), last=tls[tls.length-1].getBoundingClientRect();
