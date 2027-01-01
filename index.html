@@ -564,15 +564,19 @@ const ART = {"standing":{"w":700,"h":1351,"d":["M23.8,1343.9C9.4,1341.4 7.3,1340
     var mask=document.createElementNS(NS,'mask'); mask.setAttribute('id','pm'+n); mask.setAttribute('maskUnits','userSpaceOnUse');
     mask.setAttribute('x',-w*.3); mask.setAttribute('y',-h*.1); mask.setAttribute('width',w*1.6); mask.setAttribute('height',h*1.2);
     /* zig-zag brush, top to bottom */
-    var bw=Math.max(w*.13,84), sp=bw*.7, rows=Math.ceil(h/sp)+1, pts=[], seed=7;
-    function rnd(){seed=(seed*9301+49297)%233280;return seed/233280;}
-    for(var r=0;r<rows;r++){
-      var y=-bw*.3+r*sp, L=r%2===0, x0=L?-bw*.55:w+bw*.55, x1=L?w+bw*.55:-bw*.55;
-      pts.push([x0,y+(L?0:sp*.45)]);
-      for(var k=1;k<4;k++){ pts.push([x0+(x1-x0)*k/4, y+sp*(.1+.3*rnd())+(L?.2:.1)*sp]); }
-      pts.push([x1,y+(L?sp*.45:0)+ (L?0:0)]);
+    var bw=Math.max(w*.13,84), sp=bw*.7, rows=Math.ceil(h/sp)+1;
+    function zig(xl,xr){
+      var pts=[], seed=7;
+      function rnd(){seed=(seed*9301+49297)%233280;return seed/233280;}
+      for(var r=0;r<rows;r++){
+        var y=-bw*.3+r*sp, L=r%2===0, x0=L?xl:xr, x1=L?xr:xl;
+        pts.push([x0,y+(L?0:sp*.45)]);
+        for(var k=1;k<4;k++){ pts.push([x0+(x1-x0)*k/4, y+sp*(.1+.3*rnd())+(L?.2:.1)*sp]); }
+        pts.push([x1,y+(L?sp*.45:0)]);
+      }
+      return 'M'+pts.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' L');
     }
-    var d='M'+pts.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' L');
+    var d=zig(-bw*.55,w+bw*.55);
     var brush=document.createElementNS(NS,'path'); brush.setAttribute('d',d);
     brush.setAttribute('fill','none'); brush.setAttribute('stroke','#fff'); brush.setAttribute('stroke-width',bw);
     brush.setAttribute('stroke-linecap','round'); brush.setAttribute('stroke-linejoin','round');
@@ -593,20 +597,27 @@ const ART = {"standing":{"w":700,"h":1351,"d":["M23.8,1343.9C9.4,1341.4 7.3,1340
     svg.appendChild(pen);
     var total=brush.getTotalLength();
     if(!reduce){ brush.style.strokeDasharray=total; brush.style.strokeDashoffset=total; } else { pen.style.display='none'; }
-    return {svg:svg,brush:brush,pen:pen,total:total,data:data};
+    return {svg:svg,brush:brush,pen:pen,total:total,data:data,g:g,zig:zig,bw:bw,L0:L0,w:w};
   }
   function playArt(a,dur){
     if(!a||a.played) return; a.played=true;
     if(reduce){ return; }
+    /* sweep only the part of the drawing that is on screen, and keep the pencil the same size everywhere */
+    var r=a.svg.getBoundingClientRect(), sc=r.width/a.w||1, vw=document.documentElement.clientWidth;
+    var xl=Math.max(-a.bw*.55,(0-r.left)/sc-a.bw*.35), xr=Math.min(a.w+a.bw*.55,(vw-r.left)/sc+a.bw*.35);
+    if(xr-xl<a.w*.2){ xl=-a.bw*.55; xr=a.w+a.bw*.55; }
+    a.brush.setAttribute('d',a.zig(xl,xr)); a.total=a.brush.getTotalLength();
+    a.brush.style.strokeDasharray=a.total; a.brush.style.strokeDashoffset=a.total;
+    var px=a.L0*sc; if(!playArt.ref) playArt.ref=px; a.k=playArt.ref/px;
     var t0=performance.now(); dur=dur||3800;
     (function step(t){
       var p=clamp((t-t0)/dur,0,1), e=ease(p), len=a.total*e;
       a.brush.style.strokeDashoffset=a.total-len;
       var pt=a.brush.getPointAtLength(len);
       var wob=Math.sin(p*60)*3;
-      a.pen.setAttribute('transform','translate('+pt.x.toFixed(1)+','+pt.y.toFixed(1)+') rotate('+wob.toFixed(1)+')');
+      a.pen.setAttribute('transform','translate('+pt.x.toFixed(1)+','+pt.y.toFixed(1)+') rotate('+wob.toFixed(1)+') scale('+a.k.toFixed(3)+')');
       a.pen.setAttribute('opacity',p<.02?p*50:(p>.97?(1-p)*33:1));
-      if(p<1) requestAnimationFrame(step); else { a.brush.style.strokeDasharray='none'; a.pen.style.display='none'; }
+      if(p<1) requestAnimationFrame(step); else { a.brush.style.strokeDasharray='none'; a.pen.style.display='none'; a.g.removeAttribute('mask'); }
     })(t0);
   }
   var artStanding=buildArt('artStanding',ART.standing);
@@ -695,8 +706,7 @@ const ART = {"standing":{"w":700,"h":1351,"d":["M23.8,1343.9C9.4,1341.4 7.3,1340
   /* ---------- RSVP / album (hidden until CONFIG.showRsvp) ---------- */
   if(CONFIG.showRsvp||CONFIG.rsvpEmail) document.getElementById('rsvp').classList.remove('hidden');
   if(CONFIG.rsvpEmail){
-    var subj=encodeURIComponent("RSVP \u2013 Scott & Patricia's Wedding"), body=encodeURIComponent("Hello,\n\nName(s):\nNumber of guests:\nWill you be attending? (Yes / No):\n\nThank you!");
-    var rb=document.getElementById('rsvpBtn'); rb.href='mailto:'+CONFIG.rsvpEmail+'?subject='+subj+'&body='+body; rb.removeAttribute('target'); rb.classList.remove('hidden');
+    var rb=document.getElementById('rsvpBtn'); rb.href='mailto:'+CONFIG.rsvpEmail; rb.removeAttribute('target'); rb.classList.remove('hidden');
     document.getElementById('rsvpText').textContent=CONFIG.rsvpText||('Please let us know if you will be joining us'+(CONFIG.rsvpBy?' by '+CONFIG.rsvpBy:'')+'.');
     var rm=document.getElementById('rsvpMail'); rm.textContent='Or write to '+CONFIG.rsvpEmail; rm.classList.remove('hidden');
   }
