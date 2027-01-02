@@ -224,7 +224,9 @@ svg.art path.f{fill:var(--ink);fill-rule:evenodd;fill-opacity:0;stroke:none}
 .pola:nth-child(2)::before{background:rgba(190,200,170,.8)}
 .pola:nth-child(3)::before{background:rgba(245,217,168,.85)}
 .pola:nth-child(4)::before{background:rgba(190,200,170,.8)}
-.pola:nth-child(5)::before{background:rgba(240,205,196,.85)}
+.pola:nth-child(5)::before{background:rgba(245,217,168,.85)}
+.pola:nth-child(6)::before{background:rgba(190,200,170,.8)}
+.pola:nth-child(7)::before{background:rgba(240,205,196,.85)}
 .venue-card{background:rgba(255,253,249,.88)}
 
 /* ---------- TIMELINE ---------- */
@@ -272,7 +274,7 @@ svg.art path.f{fill:var(--ink);fill-rule:evenodd;fill-opacity:0;stroke:none}
 /* ---------- STORY: camera + photos ---------- */
 .bleed{display:flex;justify-content:center;overflow:hidden;margin-top:14px}
 .story-art{flex:none;width:min(max(135vw,700px),1800px);display:block}
-.film{position:relative;height:560svh;margin-top:10px}
+.film{position:relative;height:720svh;margin-top:10px}
 .stage{position:sticky;top:0;height:100svh;overflow:hidden;--cw:min(88vw,350px);--ch:calc(var(--cw)*.75)}
 .camwrap{position:absolute;left:50%;top:16px;width:var(--cw);transform:translateX(-50%);z-index:1;will-change:transform}
 .camwrap svg{width:100%;display:block;filter:drop-shadow(0 12px 14px rgba(70,50,35,.3))}
@@ -400,12 +402,12 @@ footer small{display:block;margin-top:12px;letter-spacing:.3em;text-transform:up
     <div class="timeline" id="timeline">
       <div class="bar"></div><div class="fill" id="tlfill"></div>
       <div class="tl">
-        <div class="time">1:30 PM<small>Arrival</small></div>
+        <div class="time">2:30 PM<small>Arrival</small></div>
         <div class="ico"><svg viewBox="0 0 32 32"><path d="M16 27s-9-5.6-9-12.2C7 11 9.6 9 12.2 9c1.7 0 3 .9 3.8 2.2C16.8 9.9 18.1 9 19.8 9 22.4 9 25 11 25 14.8 25 21.4 16 27 16 27z"/></svg><i></i><i></i><i></i><i></i></div>
         <div class="what"><b>Arrival of guests</b>Reception begins</div>
       </div>
       <div class="tl alt">
-        <div class="time">2:00 PM<small>Ceremony</small></div>
+        <div class="time">3:00 PM<small>Ceremony</small></div>
         <div class="ico"><svg viewBox="0 0 32 32"><circle cx="11.5" cy="19" r="6.5"/><circle cx="20.5" cy="19" r="6.5"/><path d="M9 8.5l2.5-3.5 2.5 3.5-2.5 3z"/></svg><i></i><i></i><i></i><i></i></div>
         <div class="what"><b>Wedding ceremony</b>Exchange of vows</div>
       </div>
@@ -415,7 +417,7 @@ footer small{display:block;margin-top:12px;letter-spacing:.3em;text-transform:up
         <div class="what"><b>Appetizers</b>Platters will be served</div>
       </div>
       <div class="tl alt">
-        <div class="time">4:30 PM<small>Farewell</small></div>
+        <div class="time">5:00 PM<small>Farewell</small></div>
         <div class="ico"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="2.5"/><circle cx="16" cy="9" r="3.5"/><circle cx="22.5" cy="14" r="3.5"/><circle cx="20" cy="21.5" r="3.5"/><circle cx="12" cy="21.5" r="3.5"/><circle cx="9.5" cy="14" r="3.5"/></svg><i></i><i></i><i></i><i></i></div>
         <div class="what"><b>Farewell</b>Thank you for celebrating with us</div>
       </div>
@@ -497,6 +499,8 @@ footer small{display:block;margin-top:12px;letter-spacing:.3em;text-transform:up
         <figure class="pola"><div class="ph"><img src="assets/photos/p2.jpg" alt="Scott and Patricia smiling together"></div><figcaption>Together</figcaption></figure>
         <figure class="pola"><div class="ph"><img src="assets/photos/p4.jpg" alt="Scott and Patricia at dinner"></div><figcaption>Date night</figcaption></figure>
         <figure class="pola"><div class="ph"><img src="assets/photos/p5.jpg" alt="Scott and Patricia walking hand in hand"></div><figcaption>Hand in hand</figcaption></figure>
+        <figure class="pola"><div class="ph"><img src="assets/photos/p6.jpg" alt="Scott and Patricia hugging in front of a waterfall in the forest"></div><figcaption>Adventures</figcaption></figure>
+        <figure class="pola"><div class="ph"><img src="assets/photos/p7.jpg" alt="Scott and Patricia holding hands, with her engagement ring, by the water"></div><figcaption>Our promise</figcaption></figure>
         <figure class="pola"><div class="ph"><img src="assets/photos/p3.jpg" alt="Scott and Patricia"></div><figcaption>Always</figcaption></figure>
       </div>
       <div class="scrollcue" id="cue">Keep scrolling and watch our photos print</div>
@@ -535,7 +539,7 @@ footer small{display:block;margin-top:12px;letter-spacing:.3em;text-transform:up
 <script>
 /* ===== SETTINGS (edit these when details are confirmed) ===== */
 const CONFIG = {
-  weddingDate: "2027-01-23T14:00:00-08:00",
+  weddingDate: "2027-01-23T15:00:00-08:00",
   quote: "",       // optional line or verse for the welcome section (chosen by the couple)
   showRsvp: false, // set to true when RSVP details are ready
   rsvpUrl: "",     // e.g. a Google Form link or "https://wa.me/1604XXXXXXX?text=We%20will%20be%20there"
@@ -755,10 +759,10 @@ const ART = {"standing":{"w":700,"h":1351,"d":["M23.8,1343.9C9.4,1341.4 7.3,1340
       var off=vh*.5, p=clamp((off-fr.top)/(range+off),0,1), n=polas.length, a0=.02, a1=.94, seg=(a1-a0)/n, fl=0, bump=0, shake=0;
       var vw=window.innerWidth, H=ph.clientHeight, wide=vw>=700;
       var w, rests=[];
-      if(wide){ w=Math.min(210,(vw-60)/5.6,(H-30)/1.4); var g=w*1.1, y=H*.28, ry=[-4,3,-2,4,-3], dy=[0,.04,-.01,.035,.005];
-        for(var k=0;k<5;k++) rests.push([(k-2)*g,y+H*dy[k],ry[k]]); }
-      else { w=Math.min(vw*.42,170,(H-30)/3.7); var ph0=w*1.25, st=Math.min(ph0,(H-ph0-14)/2), dx=w*.54, y0=6;
-        rests=[[-dx,y0,-5],[dx,y0+w*.05,4],[-dx,y0+st,3],[dx,y0+st+w*.04,-4],[0,y0+2*st,-2]]; }
+      if(wide){ w=Math.min(200,(vw-50)/7.3,(H-30)/1.4); var g=w*1.05, y=H*.28, ry=[-4,3,-2,4,-3,2,-4], dy=[0,.04,-.01,.035,.005,.03,-.005];
+        for(var k=0;k<7;k++) rests.push([(k-3)*g,y+H*dy[k],ry[k]]); }
+      else { w=Math.min((vw-14)/2.95,160,(H-30)/3.9); var ph0=w*1.25, st=Math.min(ph0*1.06,(H-ph0-14)/2), dx=w*.93, dx2=w*.5, y0=6;
+        rests=[[-dx,y0,-5],[0,y0+w*.04,3],[dx,y0,-3],[-dx2,y0+st,4],[dx2,y0+st+w*.04,-4],[-dx2,y0+2*st,-3],[dx2,y0+2*st+w*.03,3]]; }
       polas.forEach(function(el,i){
         el.style.width=w+'px'; el.style.marginLeft=(-w/2)+'px'; el.style.zIndex=3+i;
         var h=el.offsetHeight, s0=a0+i*seg;
